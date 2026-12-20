@@ -1,0 +1,510 @@
+{
+  "books": [
+    {
+      "id": "Buku001",
+      "title": "Laskar Pelangi",
+      "isbn": "9789793062792",
+      "year": "2005",
+      "pages": "529",
+      "author": "AndreaHirata",
+      "publisher": "BentangPustaka",
+      "subject": "Novel",
+      "cover": "images/buku001.jpg",
+      "types": [
+        "buku"
+      ]
+    },
+    {
+      "id": "Buku002",
+      "title": "Sang Pemimpi",
+      "isbn": "9789793062793",
+      "year": "2006",
+      "pages": "248",
+      "author": "AndreaHirata",
+      "publisher": "BentangPustaka",
+      "subject": "Novel",
+      "cover": "images/buku002.jpg",
+      "types": [
+        "buku"
+      ]
+    },
+    {
+      "id": "Buku003",
+      "title": "Bumi",
+      "isbn": "9786020332956",
+      "year": "2014",
+      "pages": "440",
+      "author": "TereLiye",
+      "publisher": "GramediaPustakaUtama",
+      "subject": "Fiksi",
+      "cover": "images/buku003.jpg",
+      "types": [
+        "buku"
+      ]
+    },
+    {
+      "id": "Buku004",
+      "title": "Negeri 5 Menara",
+      "isbn": "9789792248616",
+      "year": "2009",
+      "pages": "405",
+      "author": "AhmadFuadi",
+      "publisher": "GramediaPustakaUtama",
+      "subject": "Pendidikan",
+      "cover": "images/buku004.jpg",
+      "types": [
+        "buku"
+      ]
+    },
+    {
+      "id": "Buku005",
+      "title": "Ranah 3 Warna",
+      "isbn": "9789792248630",
+      "year": "2011",
+      "pages": "473",
+      "author": "AhmadFuadi",
+      "publisher": "GramediaPustakaUtama",
+      "subject": "Novel",
+      "cover": "images/buku005.jpg",
+      "types": [
+        "buku"
+      ]
+    },
+    {
+      "id": "Buku006",
+      "title": "Papa",
+      "isbn": "2355202004",
+      "year": "2026",
+      "pages": "500",
+      "author": "Faridz",
+      "publisher": "growtopia",
+      "subject": "—",
+      "cover": "",
+      "types": [
+        "buku"
+      ]
+    },
+    {
+      "id": "UjiDomainRange",
+      "title": "UjiDomainRange",
+      "isbn": "—",
+      "year": "—",
+      "pages": "—",
+      "author": "UjiPengarangRange",
+      "publisher": "—",
+      "subject": "—",
+      "cover": "",
+      "types": [
+        "buku"
+      ]
+    }
+  ],
+  "authors": [
+    {
+      "id": "AhmadFuadi",
+      "name": "Ahmad Fuadi",
+      "book_count": 2,
+      "productive": true,
+      "books": [
+        "Buku004",
+        "Buku005"
+      ],
+      "book_details": [
+        {
+          "id": "Buku004",
+          "title": "Negeri 5 Menara",
+          "isbn": "9789792248616",
+          "year": "2009",
+          "pages": "405",
+          "author": "AhmadFuadi",
+          "publisher": "GramediaPustakaUtama",
+          "subject": "Pendidikan",
+          "cover": "images/buku004.jpg",
+          "types": [
+            "buku"
+          ]
+        },
+        {
+          "id": "Buku005",
+          "title": "Ranah 3 Warna",
+          "isbn": "9789792248630",
+          "year": "2011",
+          "pages": "473",
+          "author": "AhmadFuadi",
+          "publisher": "GramediaPustakaUtama",
+          "subject": "Novel",
+          "cover": "images/buku005.jpg",
+          "types": [
+            "buku"
+          ]
+        }
+      ],
+      "photo": "images/pengarang/ahmad_fuadi.jpg",
+      "biography": "Ahmad Fuadi adalah novelis, pekerja sosial, dan mantan wartawan Indonesia. Ia dikenal melalui trilogi Negeri 5 Menara yang mengangkat pendidikan, perjuangan, dan semangat meraih cita-cita. Ia pernah menempuh pendidikan di Pondok Modern Gontor dan Universitas Padjadjaran, serta memperoleh beasiswa untuk melanjutkan studi di luar negeri.",
+      "birthplace": "Bayur, Maninjau, Sumatera Barat",
+      "birth_date": "1972-12-30"
+    },
+    {
+      "id": "AndreaHirata",
+      "name": "Andrea Hirata",
+      "book_count": 2,
+      "productive": true,
+      "books": [
+        "Buku001",
+        "Buku002"
+      ],
+      "book_details": [
+        {
+          "id": "Buku001",
+          "title": "Laskar Pelangi",
+          "isbn": "9789793062792",
+          "year": "2005",
+          "pages": "529",
+          "author": "AndreaHirata",
+          "publisher": "BentangPustaka",
+          "subject": "Novel",
+          "cover": "images/buku001.jpg",
+          "types": [
+            "buku"
+          ]
+        },
+        {
+          "id": "Buku002",
+          "title": "Sang Pemimpi",
+          "isbn": "9789793062793",
+          "year": "2006",
+          "pages": "248",
+          "author": "AndreaHirata",
+          "publisher": "BentangPustaka",
+          "subject": "Novel",
+          "cover": "images/buku002.jpg",
+          "types": [
+            "buku"
+          ]
+        }
+      ],
+      "photo": "images/pengarang/andrea_hirata.jpg",
+      "biography": "Andrea Hirata adalah novelis Indonesia asal Belitung yang dikenal melalui novel Laskar Pelangi. Karya tersebut mengangkat kehidupan masyarakat Belitung dan pentingnya pendidikan. Ia menempuh pendidikan tinggi di bidang ekonomi di Universitas Indonesia dan melanjutkan studi di Eropa.",
+      "birthplace": "Gantung, Belitung Timur, Kepulauan Bangka Belitung",
+      "birth_date": ""
+    },
+    {
+      "id": "Faridz",
+      "name": "Faridz",
+      "book_count": 1,
+      "productive": false,
+      "books": [
+        "Buku006"
+      ],
+      "book_details": [
+        {
+          "id": "Buku006",
+          "title": "Papa",
+          "isbn": "2355202004",
+          "year": "2026",
+          "pages": "500",
+          "author": "Faridz",
+          "publisher": "growtopia",
+          "subject": "—",
+          "cover": "",
+          "types": [
+            "buku"
+          ]
+        }
+      ],
+      "photo": "",
+      "biography": "Biografi pengarang belum tersedia.",
+      "birthplace": "Belum tersedia",
+      "birth_date": ""
+    },
+    {
+      "id": "TereLiye",
+      "name": "Tere Liye",
+      "book_count": 1,
+      "productive": false,
+      "books": [
+        "Buku003"
+      ],
+      "book_details": [
+        {
+          "id": "Buku003",
+          "title": "Bumi",
+          "isbn": "9786020332956",
+          "year": "2014",
+          "pages": "440",
+          "author": "TereLiye",
+          "publisher": "GramediaPustakaUtama",
+          "subject": "Fiksi",
+          "cover": "images/buku003.jpg",
+          "types": [
+            "buku"
+          ]
+        }
+      ],
+      "photo": "images/pengarang/tere_liye.jpg",
+      "biography": "Tere Liye merupakan nama pena Darwis, seorang penulis Indonesia yang dikenal melalui berbagai novel populer. Karya-karyanya memiliki beragam tema, termasuk keluarga, kehidupan, persahabatan, dan petualangan.",
+      "birthplace": "Lahat, Sumatera Selatan",
+      "birth_date": "1979-05-21"
+    },
+    {
+      "id": "UjiPengarangRange",
+      "name": "UjiPengarangRange",
+      "book_count": 1,
+      "productive": false,
+      "books": [
+        "UjiDomainRange"
+      ],
+      "book_details": [
+        {
+          "id": "UjiDomainRange",
+          "title": "UjiDomainRange",
+          "isbn": "—",
+          "year": "—",
+          "pages": "—",
+          "author": "UjiPengarangRange",
+          "publisher": "—",
+          "subject": "—",
+          "cover": "",
+          "types": [
+            "buku"
+          ]
+        }
+      ],
+      "photo": "",
+      "biography": "Biografi pengarang belum tersedia.",
+      "birthplace": "Belum tersedia",
+      "birth_date": ""
+    }
+  ],
+  "members": [
+    {
+      "id": "Anggota001",
+      "name": "Budi Santoso",
+      "date": "2026-01-10",
+      "type": "Mahasiswa, anggota"
+    },
+    {
+      "id": "Anggota002",
+      "name": "Siti Rahma",
+      "date": "2026-01-12",
+      "type": "Mahasiswa, anggota"
+    },
+    {
+      "id": "Anggota003",
+      "name": "Fajar Maulana",
+      "date": "2026-01-15",
+      "type": "Dosen, anggota"
+    }
+  ],
+  "publishers": [
+    "BentangPustaka",
+    "GramediaPustakaUtama",
+    "growtopia"
+  ],
+  "subjects": [
+    "Fiksi",
+    "Novel",
+    "Pendidikan"
+  ],
+  "class_count": 11,
+  "object_property_count": 5,
+  "data_property_count": 12,
+  "individual_count": 22,
+  "triple_count": 210,
+  "productive_authors": [
+    {
+      "id": "AhmadFuadi",
+      "name": "Ahmad Fuadi",
+      "book_count": 2,
+      "productive": true,
+      "books": [
+        "Buku004",
+        "Buku005"
+      ],
+      "book_details": [
+        {
+          "id": "Buku004",
+          "title": "Negeri 5 Menara",
+          "isbn": "9789792248616",
+          "year": "2009",
+          "pages": "405",
+          "author": "AhmadFuadi",
+          "publisher": "GramediaPustakaUtama",
+          "subject": "Pendidikan",
+          "cover": "images/buku004.jpg",
+          "types": [
+            "buku"
+          ]
+        },
+        {
+          "id": "Buku005",
+          "title": "Ranah 3 Warna",
+          "isbn": "9789792248630",
+          "year": "2011",
+          "pages": "473",
+          "author": "AhmadFuadi",
+          "publisher": "GramediaPustakaUtama",
+          "subject": "Novel",
+          "cover": "images/buku005.jpg",
+          "types": [
+            "buku"
+          ]
+        }
+      ],
+      "photo": "images/pengarang/ahmad_fuadi.jpg",
+      "biography": "Ahmad Fuadi adalah novelis, pekerja sosial, dan mantan wartawan Indonesia. Ia dikenal melalui trilogi Negeri 5 Menara yang mengangkat pendidikan, perjuangan, dan semangat meraih cita-cita. Ia pernah menempuh pendidikan di Pondok Modern Gontor dan Universitas Padjadjaran, serta memperoleh beasiswa untuk melanjutkan studi di luar negeri.",
+      "birthplace": "Bayur, Maninjau, Sumatera Barat",
+      "birth_date": "1972-12-30"
+    },
+    {
+      "id": "AndreaHirata",
+      "name": "Andrea Hirata",
+      "book_count": 2,
+      "productive": true,
+      "books": [
+        "Buku001",
+        "Buku002"
+      ],
+      "book_details": [
+        {
+          "id": "Buku001",
+          "title": "Laskar Pelangi",
+          "isbn": "9789793062792",
+          "year": "2005",
+          "pages": "529",
+          "author": "AndreaHirata",
+          "publisher": "BentangPustaka",
+          "subject": "Novel",
+          "cover": "images/buku001.jpg",
+          "types": [
+            "buku"
+          ]
+        },
+        {
+          "id": "Buku002",
+          "title": "Sang Pemimpi",
+          "isbn": "9789793062793",
+          "year": "2006",
+          "pages": "248",
+          "author": "AndreaHirata",
+          "publisher": "BentangPustaka",
+          "subject": "Novel",
+          "cover": "images/buku002.jpg",
+          "types": [
+            "buku"
+          ]
+        }
+      ],
+      "photo": "images/pengarang/andrea_hirata.jpg",
+      "biography": "Andrea Hirata adalah novelis Indonesia asal Belitung yang dikenal melalui novel Laskar Pelangi. Karya tersebut mengangkat kehidupan masyarakat Belitung dan pentingnya pendidikan. Ia menempuh pendidikan tinggi di bidang ekonomi di Universitas Indonesia dan melanjutkan studi di Eropa.",
+      "birthplace": "Gantung, Belitung Timur, Kepulauan Bangka Belitung",
+      "birth_date": ""
+    }
+  ],
+  "inferred_rows": [
+    {
+      "individual": "AhmadFuadi",
+      "type": "PengarangProduktif"
+    },
+    {
+      "individual": "AndreaHirata",
+      "type": "PengarangProduktif"
+    },
+    {
+      "individual": "Anggota001",
+      "type": "anggota"
+    },
+    {
+      "individual": "Anggota002",
+      "type": "anggota"
+    },
+    {
+      "individual": "Anggota003",
+      "type": "anggota"
+    },
+    {
+      "individual": "UjiDomainRange",
+      "type": "buku"
+    },
+    {
+      "individual": "UjiPengarangRange",
+      "type": "pengarang"
+    }
+  ],
+  "inverse_rows": [
+    {
+      "subject": "AhmadFuadi",
+      "property": "menulis",
+      "object": "Buku004"
+    },
+    {
+      "subject": "AhmadFuadi",
+      "property": "menulis",
+      "object": "Buku005"
+    },
+    {
+      "subject": "AndreaHirata",
+      "property": "menulis",
+      "object": "Buku001"
+    },
+    {
+      "subject": "AndreaHirata",
+      "property": "menulis",
+      "object": "Buku002"
+    },
+    {
+      "subject": "Faridz",
+      "property": "menulis",
+      "object": "Buku006"
+    },
+    {
+      "subject": "TereLiye",
+      "property": "menulis",
+      "object": "Buku003"
+    },
+    {
+      "subject": "UjiPengarangRange",
+      "property": "menulis",
+      "object": "UjiDomainRange"
+    }
+  ],
+  "consistency_issues": [],
+  "inferred_type_count": 7,
+  "consistency_ok": true,
+  "vocabulary": {
+    "classes": [
+      "BukuFiksi",
+      "BukuReferensi",
+      "Dosen",
+      "Mahasiswa",
+      "Na365f8ff3f5b47b6ab23dbb634cccc62",
+      "PengarangProduktif",
+      "anggota",
+      "buku",
+      "penerbit",
+      "pengarang",
+      "subjek"
+    ],
+    "object_properties": [
+      "bersubjek",
+      "diterbitkanOleh",
+      "ditulisOleh",
+      "meminjam",
+      "menulis"
+    ],
+    "data_properties": [
+      "biografiPengarang",
+      "fotoPengarang",
+      "gambarSampul",
+      "isbn",
+      "judul",
+      "jumlahHalaman",
+      "namaAnggota",
+      "namaPengarang",
+      "tahunTerbit",
+      "tanggalDaftar",
+      "tanggalLahirPengarang",
+      "tempatLahirPengarang"
+    ]
+  }
+}
