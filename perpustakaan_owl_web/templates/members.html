@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Anggota | PerpusOWL{% endblock %}{% block heading %}Data Anggota{% endblock %}{% block content %}
+<section class="panel"><div class="panel-head"><h3>Anggota perpustakaan</h3><span class="pill">{{ data.members|length }} anggota</span></div>
+<div class="table-wrap"><table><thead><tr><th>Nama Anggota</th><th>ID Individual</th><th>Tipe</th><th>Tanggal Daftar</th></tr></thead><tbody>{% for m in data.members %}<tr><td><strong>{{ m.name }}</strong></td><td>{{ m.id }}</td><td><span class="pill">{{ m.type }}</span></td><td>{{ m.date }}</td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}

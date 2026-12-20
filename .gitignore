@@ -1,0 +1,32 @@
+﻿# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+
+# Testing and cache
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Local development tooling
+.github/modernize/
+
+# Ontology backup files
+perpustakaan_owl_web/perpustakaan_lengkap_backup_*.owl

@@ -1,0 +1,228 @@
+
+{% extends "base.html" %}
+
+{% block title %}Profil {{ author.name }} | PerpusOWL{% endblock %}
+{% block heading %}Profil Pengarang{% endblock %}
+
+{% block content %}
+
+<!-- NAVIGASI KEMBALI -->
+<div style="margin-bottom: 18px;">
+    <a
+        href="{{ url_for('author_list') }}"
+        class="pill"
+        style="text-decoration: none;"
+    >
+        ← Kembali ke Data Pengarang
+    </a>
+</div>
+
+
+<!-- PROFIL UTAMA -->
+<section class="panel">
+
+    <div
+        style="
+            display: flex;
+            gap: 28px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        "
+    >
+
+        <!-- FOTO PENGARANG -->
+        <div
+            style="
+                width: 210px;
+                max-width: 100%;
+                flex-shrink: 0;
+            "
+        >
+
+            {% if author.photo %}
+
+                <img
+                    src="{{ url_for('static', filename=author.photo) }}"
+                    alt="Foto {{ author.name }}"
+                    style="
+                        width: 100%;
+                        aspect-ratio: 3 / 4;
+                        object-fit: cover;
+                        border-radius: 14px;
+                        display: block;
+                    "
+                >
+
+            {% else %}
+
+                <div
+                    style="
+                        width: 100%;
+                        aspect-ratio: 3 / 4;
+                        background: #eef2f7;
+                        border-radius: 14px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: #64748b;
+                        text-align: center;
+                        padding: 15px;
+                    "
+                >
+                    Foto belum tersedia
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- INFORMASI PENGARANG -->
+        <div style="flex: 1; min-width: 240px;">
+
+            <h2 style="margin-top: 0; margin-bottom: 10px;">
+                {{ author.name }}
+            </h2>
+
+            {% if author.productive %}
+
+                <span class="pill green">
+                    PengarangProduktif
+                </span>
+
+            {% else %}
+
+                <span class="pill amber">
+                    Pengarang
+                </span>
+
+            {% endif %}
+
+            <div style="margin-top: 22px;">
+
+                <div class="list-row">
+                    <span class="muted">ID Individual</span>
+                    <strong>{{ author.id }}</strong>
+                </div>
+
+                <div class="list-row">
+                    <span class="muted">Tempat Lahir</span>
+                    <strong>{{ author.birthplace }}</strong>
+                </div>
+
+                <div class="list-row">
+                    <span class="muted">Tanggal Lahir</span>
+                    <strong>
+                        {{ author.birth_date if author.birth_date else 'Belum tersedia' }}
+                    </strong>
+                </div>
+
+                <div class="list-row">
+                    <span class="muted">Jumlah Buku</span>
+                    <strong>{{ author.book_count }}</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BIOGRAFI -->
+<section class="panel">
+
+    <div class="panel-head">
+        <h3>Biografi</h3>
+        <span class="pill">Profil Pengarang</span>
+    </div>
+
+    <p style="line-height: 1.8; text-align: justify;">
+        {{ author.biography }}
+    </p>
+
+</section>
+
+
+<!-- DAFTAR KARYA -->
+<section class="panel">
+
+    <div class="panel-head">
+
+        <h3>Daftar Karya</h3>
+
+        <span class="pill">
+            {{ author.book_count }} buku
+        </span>
+
+    </div>
+
+    {% if author.book_details %}
+
+        <div class="book-grid">
+
+            {% for book in author.book_details %}
+
+                <a
+                    class="book-card"
+                    href="{{ url_for('book_detail', book_id=book.id) }}"
+                    style="text-decoration: none;"
+                >
+
+                    <!-- SAMPUL BUKU -->
+                    <div class="book-cover">
+
+                        {% if book.cover %}
+
+                            <img
+                                src="{{ url_for('static', filename=book.cover) }}"
+                                alt="Sampul {{ book.title }}"
+                                loading="lazy"
+                            >
+
+                        {% else %}
+
+                            <div class="cover-placeholder">
+                                <span>▤</span>
+                                <small>Cover belum tersedia</small>
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- INFORMASI BUKU -->
+                    <div class="book-info">
+
+                        <h4>{{ book.title }}</h4>
+
+                        <p>{{ book.year }}</p>
+
+                        <p>{{ book.pages }} halaman</p>
+
+                        <span class="pill">
+                            {{ book.subject }}
+                        </span>
+
+                    </div>
+
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+            Belum ada buku yang terhubung dengan pengarang ini.
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

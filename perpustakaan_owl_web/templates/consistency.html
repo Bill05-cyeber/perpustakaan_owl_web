@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Uji Konsistensi Pellet | PerpusOWL{% endblock %}
+{% block heading %}Uji Konsistensi Ontologi{% endblock %}
+{% block content %}
+<style>
+.pellet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.pellet-card{background:#fff;border:1px solid #e5eaf1;border-radius:14px;padding:18px;min-width:0}
+.pellet-card h3{margin:0 0 10px;font-size:15px}.pellet-card p{font-size:13px;line-height:1.6;color:#64748b;margin:8px 0}
+.pellet-status{display:inline-block;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:800;letter-spacing:.04em;background:#eef2f7;color:#475569}
+.pellet-status.consistent{background:#dcfce7;color:#166534}.pellet-status.inconsistent{background:#fee2e2;color:#991b1b}.pellet-status.warning{background:#fef3c7;color:#92400e}.pellet-status.skipped{background:#e2e8f0;color:#475569}
+.pellet-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0}.pellet-button{border:0;border-radius:10px;background:#173b67;color:white;padding:12px 18px;font-weight:700;cursor:pointer}.pellet-button:hover{background:#24558d}
+.pellet-note,.pellet-meta{font-size:12px;line-height:1.65;color:#64748b}.pellet-result{margin:12px 0;padding:14px 16px;border-radius:11px;border:1px solid #e5eaf1;background:#fff}.pellet-result h4{margin:0 0 8px}.pellet-result p{margin:8px 0;line-height:1.6;font-size:13px}
+.pellet-result.consistent{border-left:4px solid #16a34a}.pellet-result.inconsistent{border-left:4px solid #dc2626}.pellet-result.warning,.pellet-result.skipped{border-left:4px solid #d97706}
+@media(max-width:900px){.pellet-grid{grid-template-columns:1fr}}
+</style>
+<section class="panel">
+  <div class="panel-head"><h3>Pengujian konsistensi menggunakan Pellet Reasoner</h3><span class="pill green">Reasoner asli</span></div>
+  <p class="small muted">Halaman ini menjalankan Pellet melalui Owlready2 terhadap file <b>perpustakaan_lengkap.owl</b>. Pengujian konflik dilakukan pada ontologi sementara di memori. File OWL asli tidak disimpan ulang atau dimodifikasi.</p>
+  <div class="alert warn"><strong>Catatan:</strong> Pengujian menjalankan Pellet beberapa kali dan dapat membutuhkan waktu. Tunggu sampai hasil muncul sebelum menekan tombol kembali.</div>
+  <div class="pellet-grid">
+    <div class="pellet-card"><h3>1. Ontologi asli</h3><span class="pellet-status">PEMERIKSAAN AWAL</span><p>Memeriksa konsistensi file OWL tanpa perubahan tambahan.</p></div>
+    <div class="pellet-card"><h3>2. Simulasi konflik</h3><span class="pellet-status">UJI DISJOINT</span><p>Membuat individu sementara yang diberi dua tipe kelas utama yang memang dinyatakan disjoint.</p></div>
+    <div class="pellet-card"><h3>3. Setelah perbaikan</h3><span class="pellet-status">UJI ULANG</span><p>Menghapus salah satu tipe yang bertentangan, kemudian menjalankan Pellet kembali.</p></div>
+  </div>
+  <form method="post" class="pellet-actions"><button class="pellet-button" type="submit">▶ Jalankan 3 Pengujian Pellet</button><span class="pellet-note">Setiap klik memulai pengujian baru dari file OWL asli.</span></form>
+</section>
+{% if error_message %}<section class="panel"><div class="alert warn"><strong>Pengujian gagal dijalankan.</strong><br>{{ error_message }}</div><p class="small muted">Periksa Java 25, path Java pada pellet_service.py, instalasi Owlready2, dan output terminal Flask.</p></section>{% endif %}
+{% if results %}
+<section class="panel"><div class="panel-head"><h3>Hasil Pengujian Pellet</h3><span class="pill">{{ results|length }} tahap</span></div>
+{% for result in results %}
+<div class="pellet-result {{ result.status }}"><h4>{{ loop.index }}. {{ result.title }}</h4><span class="pellet-status {{ result.status }}">{{ result.label }}</span><p>{{ result.detail }}</p>
+{% if result.individual %}<p class="pellet-meta">Individu uji: <b>{{ result.individual }}</b>{% if result.class_a and result.class_b %} · Tipe: <b>{{ result.class_a }}</b> dan <b>{{ result.class_b }}</b>{% endif %}{% if result.removed_type %} · Tipe yang dihapus: <b>{{ result.removed_type }}</b>{% endif %}</p>{% endif %}
+<div class="pellet-meta">Waktu tahap: {{ result.duration }} detik</div></div>
+{% endfor %}
+{% if total_duration is not none %}<div class="alert success"><strong>Total waktu pengujian:</strong> {{ total_duration }} detik.</div>{% endif %}
+<p class="pellet-note">Hasil INCONSISTENT pada tahap kedua memang diharapkan karena konflik sengaja dibuat. Jika tahap ketiga kembali CONSISTENT, perbaikan berhasil pada ontologi sementara.</p>
+</section>
+{% endif %}
+{% endblock %}

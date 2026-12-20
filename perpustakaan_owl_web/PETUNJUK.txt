@@ -1,0 +1,17 @@
+PEMBARUAN INTEGRASI PELLET UNTUK PERPUSOWL
+
+Isi ZIP ini adalah file yang perlu ditambahkan/diganti pada folder aplikasi:
+- app.py (versi lengkap dengan route /konsistensi)
+- pellet_service.py (service Owlready2 + Pellet) [file baru]
+- requirements.txt (menambahkan Owlready2 0.51)
+- templates/base.html (menambahkan menu Uji Konsistensi Pellet)
+- templates/consistency.html (halaman baru)
+- templates/inference.html (tautan ke halaman pengujian Pellet)
+
+Jangan mengganti folder static atau template lain. File perpustakaan_lengkap.owl juga tidak perlu diganti.
+
+Java executable diatur ke:
+C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot\bin\java.exe
+Jika lokasi Java di komputer berbeda, ubah konstanta JAVA_EXE pada pellet_service.py.
+
+Pengujian konflik dibuat di Owlready2 World sementara dan tidak disimpan ke file OWL asli.

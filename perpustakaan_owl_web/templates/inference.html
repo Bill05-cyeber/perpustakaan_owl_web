@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Hasil Inferensi | PerpusOWL{% endblock %}{% block heading %}Hasil Inferensi{% endblock %}{% block content %}
+<div class="alert warn"><strong>Catatan metodologis:</strong> halaman ini adalah demonstrasi aturan inferensi terbatas yang dihitung aplikasi dari graph OWL. Ini membantu inspeksi visual, tetapi bukan pengganti klasifikasi formal oleh Pellet di Protégé.</div>
+<section class="panel"><div class="panel-head"><h3>1. Domain dan Range</h3><span class="pill green">{{ data.inferred_type_count }} tipe inferensi terhitung</span></div>
+<p class="small muted">Aplikasi membaca Domain dan Range setiap object property, lalu menurunkan tipe subjek/objek dari assertion yang ditemukan.</p>
+{% for row in data.inferred_rows %}<div class="inference-row"><strong>{{ row.individual }}</strong><div class="arrow">→</div><span>tipe inferred: <b>{{ row.type }}</b></span></div>{% else %}<div class="empty">Tidak ada tipe inferred tambahan.</div>{% endfor %}</section>
+<section class="panel"><div class="panel-head"><h3>2. Inverse Property</h3><span class="pill">{{ data.inverse_rows|length }} relasi turunan</span></div>
+<p class="small muted">Contoh: dari Buku001 ditulisOleh AndreaHirata, relasi inverse menulis diturunkan untuk AndreaHirata → Buku001.</p>
+{% for r in data.inverse_rows %}<div class="inference-row"><strong>{{ r.subject }}</strong><div class="arrow">→</div><span><b>{{ r.property }}</b> {{ r.object }}</span></div>{% else %}<div class="empty">Belum ada relasi inverse.</div>{% endfor %}</section>
+<section class="panel"><div class="panel-head"><h3>3. PengarangProduktif</h3><span class="pill green">{{ data.productive_authors|length }} hasil</span></div>
+<p class="small muted">Definisi: Pengarang dan memiliki relasi menulis minimal dua Buku.</p>
+{% for a in data.authors %}<div class="list-row"><div><strong>{{ a.name }}</strong><div class="small muted">{{ a.book_count }} buku: {{ a.books|join(', ') }}</div></div>{% if a.productive %}<span class="pill green">PengarangProduktif</span>{% else %}<span class="pill amber">Belum memenuhi ≥ 2 buku</span>{% endif %}</div>{% endfor %}</section>
+<section class="panel"><div class="panel-head"><h3>4. Pemeriksaan konflik disjoint sederhana</h3>{% if data.consistency_ok %}<span class="pill green">Tidak ada konflik terdeteksi</span>{% else %}<span class="pill red">Konflik ditemukan</span>{% endif %}</div>
+{% if data.consistency_ok %}<div class="alert success">Tidak ditemukan individual yang memiliki dua tipe dari pasangan kelas yang dinyatakan disjoint dalam pemeriksaan sederhana aplikasi.</div>{% else %}{% for issue in data.consistency_issues %}<div class="alert warn">{{ issue.individual }} memiliki tipe {{ issue.left }} dan {{ issue.right }} yang disjoint.</div>{% endfor %}{% endif %}
+<div class="small muted">Pemeriksaan ini bukan hasil Pellet. Untuk bukti konsistensi menggunakan reasoner sungguhan, buka halaman <a href="{{ url_for('consistency_view') }}">Uji Konsistensi Pellet</a>.</div></section>
+{% endblock %}

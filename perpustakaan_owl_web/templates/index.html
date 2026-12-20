@@ -1,0 +1,217 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | PerpusOWL{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+
+{% block content %}
+
+<section class="welcome">
+    <h2>Selamat datang di Perpustakaan Semantik 👋</h2>
+    <p>
+        Jelajahi katalog buku, pengarang, anggota, dan hubungan antarentitas
+        yang dibaca dari ontologi OWL. Website ini menjadi tampilan visual
+        untuk memeriksa data dan demonstrasi inferensi.
+    </p>
+    <span class="tag">
+        ● Ontologi berhasil dimuat · {{ data.triple_count }} RDF triples
+    </span>
+</section>
+
+<div class="stats">
+
+    <div class="stat">
+        <div class="stat-top">
+            Total Buku <span class="stat-icon">▤</span>
+        </div>
+        <strong>{{ data.books|length }}</strong>
+        <small>Individual bertipe Buku</small>
+    </div>
+
+    <div class="stat">
+        <div class="stat-top">
+            Pengarang <span class="stat-icon">♙</span>
+        </div>
+        <strong>{{ data.authors|length }}</strong>
+        <small>Termasuk hasil klasifikasi</small>
+    </div>
+
+    <div class="stat">
+        <div class="stat-top">
+            Anggota <span class="stat-icon">♧</span>
+        </div>
+        <strong>{{ data.members|length }}</strong>
+        <small>Mahasiswa dan dosen</small>
+    </div>
+
+    <div class="stat">
+        <div class="stat-top">
+            Individual <span class="stat-icon">◇</span>
+        </div>
+        <strong>{{ data.individual_count }}</strong>
+        <small>Entitas bernama di OWL</small>
+    </div>
+
+</div>
+
+<div class="grid2">
+
+    <!-- KATALOG BUKU -->
+    <section class="panel">
+
+        <div class="panel-head">
+            <h3>Katalog Buku</h3>
+            <a class="pill" href="{{ url_for('book_list') }}">
+                Lihat semua →
+            </a>
+        </div>
+
+        <div class="book-grid">
+
+            {% for b in data.books[:3] %}
+
+                <a class="book-card"
+                   href="{{ url_for('book_detail', book_id=b.id) }}">
+
+                    <!-- COVER BUKU DARI OWL -->
+                    <div class="book-cover">
+
+                        {% if b.cover %}
+
+                            <img
+                                src="{{ url_for('static', filename=b.cover) }}"
+                                alt="Sampul {{ b.title }}"
+                                loading="lazy"
+                            >
+
+                        {% else %}
+
+                            <div class="cover-placeholder"
+                                 aria-label="Sampul tidak tersedia">
+                                <span>▤</span>
+                                <small>Cover belum tersedia</small>
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    <!-- INFORMASI BUKU -->
+                    <div class="book-info">
+
+                        <h4>{{ b.title }}</h4>
+
+                        <p>{{ b.author }}</p>
+
+                        <p>
+                            {{ b.year }} · {{ b.pages }} halaman
+                        </p>
+
+                        <span class="pill">
+                            {{ b.subject }}
+                        </span>
+
+                    </div>
+
+                </a>
+
+            {% else %}
+
+                <div class="empty">
+                    Belum ada data buku di dalam ontologi.
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- RINGKASAN ONTOLOGI -->
+    <section class="panel">
+
+        <div class="panel-head">
+            <h3>Ringkasan Ontologi</h3>
+            <span class="pill green">OWL loaded</span>
+        </div>
+
+        <div class="list-row">
+            <span class="muted">Classes</span>
+            <strong>{{ data.class_count }}</strong>
+        </div>
+
+        <div class="list-row">
+            <span class="muted">Object Properties</span>
+            <strong>{{ data.object_property_count }}</strong>
+        </div>
+
+        <div class="list-row">
+            <span class="muted">Data Properties</span>
+            <strong>{{ data.data_property_count }}</strong>
+        </div>
+
+        <div class="list-row">
+            <span class="muted">RDF Triples</span>
+            <strong>{{ data.triple_count }}</strong>
+        </div>
+
+        <div class="alert {{ 'success' if data.consistency_ok else 'warn' }}">
+
+            {{ 'Tidak ditemukan konflik disjoint pada pemeriksaan sederhana website.'
+               if data.consistency_ok
+               else 'Ditemukan konflik tipe disjoint. Periksa halaman Hasil Inferensi.' }}
+
+            <br>
+
+            <small>
+                Ini diagnostik aplikasi, bukan laporan konsistensi formal Pellet.
+            </small>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- PENGARANG PRODUKTIF -->
+<section class="panel">
+
+    <div class="panel-head">
+        <h3>Pengarang Produktif</h3>
+        <a class="pill" href="{{ url_for('inference_view') }}">
+            Lihat inferensi →
+        </a>
+    </div>
+
+    {% for a in data.productive_authors %}
+
+        <div class="list-row">
+
+            <div class="person">
+
+                <div class="person-icon">♙</div>
+
+                <div>
+                    <strong>{{ a.name }}</strong>
+                    <div class="small muted">
+                        {{ a.book_count }} buku terhubung
+                    </div>
+                </div>
+
+            </div>
+
+            <span class="pill green">Produktif</span>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+            Belum ada pengarang yang memenuhi aturan minimal 2 buku.
+        </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

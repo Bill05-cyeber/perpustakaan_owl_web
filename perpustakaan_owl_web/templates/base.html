@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Perpustakaan Semantik{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="shell"><aside class="sidebar">
+<a class="brand" href="{{ url_for('index') }}"><div class="brand-icon">▤</div><div><strong>Perpus<span style="color:#42d6ba">OWL</span></strong><small>Semantic Library System</small></div></a>
+<div><div class="nav-label">MENU UTAMA</div><nav class="nav">
+<a class="{{ 'active' if active=='dashboard' else '' }}" href="{{ url_for('index') }}"><span class="ico">▦</span>Dashboard</a>
+<a class="{{ 'active' if active=='books' else '' }}" href="{{ url_for('book_list') }}"><span class="ico">▤</span>Katalog Buku</a>
+<a class="{{ 'active' if active=='authors' else '' }}" href="{{ url_for('author_list') }}"><span class="ico">♙</span>Pengarang</a>
+<a class="{{ 'active' if active=='members' else '' }}" href="{{ url_for('member_list') }}"><span class="ico">♧</span>Anggota</a>
+<a class="{{ 'active' if active=='ontology' else '' }}" href="{{ url_for('ontology_view') }}"><span class="ico">◇</span>Struktur Ontologi</a>
+<a class="{{ 'active' if active=='inference' else '' }}" href="{{ url_for('inference_view') }}"><span class="ico">✧</span>Hasil Inferensi</a>
+<a class="{{ 'active' if active=='consistency' else '' }}" href="{{ url_for('consistency_view') }}"><span class="ico">✓</span>Uji Konsistensi Pellet</a>
+</nav></div>
+<div class="side-note"><strong style="color:#fff">Knowledge Base</strong><br>Data website dibaca langsung dari file OWL. Perubahan pada file OWL akan terlihat setelah halaman dimuat ulang.</div>
+</aside><main class="main"><header class="topbar"><div><div class="eyebrow">SISTEM INFORMASI PERPUSTAKAAN</div><h1>{% block heading %}Dashboard{% endblock %}</h1></div><div class="profile"><div class="avatar">A</div><div><strong>Administrator</strong><br><span>Ontology Viewer</span></div></header>
+{% block content %}{% endblock %}<div class="footer">PerpusOWL · Flask + RDFLib + Owlready2/Pellet · Sumber data: perpustakaan_lengkap.owl</div></main></div>
+</body></html>

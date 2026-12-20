@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Struktur Ontologi | PerpusOWL{% endblock %}{% block heading %}Struktur Ontologi{% endblock %}{% block content %}
+<div class="alert info">Halaman ini merangkum vocabulary OWL yang dimuat dari file. Nama kelas dan property mengikuti IRI lokal dalam ontologi.</div>
+<section class="panel"><div class="panel-head"><h3>Classes</h3><span class="pill">{{ data.class_count }} kelas</span></div><div class="property-grid">
+{% for name,desc in [('buku','Entitas koleksi buku'),('BukuFiksi','Subclass buku'),('BukuReferensi','Subclass buku'),('pengarang','Entitas penulis buku'),('PengarangProduktif','Pengarang dengan minimal dua buku'),('penerbit','Penerbit buku'),('subjek','Kategori/subjek buku'),('anggota','Pengguna perpustakaan'),('Mahasiswa','Subclass anggota'),('Dosen','Subclass anggota')] %}
+<div class="property"><strong>{{ name }}</strong><small>{{ desc }}</small></div>{% endfor %}
+</div></section>
+<div class="grid2"><section class="panel"><h3>Object Properties</h3>
+{% for p,d,r in [('ditulisOleh','buku','pengarang'),('menulis','pengarang','buku'),('diterbitkanOleh','buku','penerbit'),('bersubjek','buku','subjek'),('meminjam','anggota','buku')] %}<div class="list-row"><div><strong>{{ p }}</strong><div class="small muted">Domain: {{ d }} · Range: {{ r }}</div></div>{% if p=='ditulisOleh' or p=='menulis' %}<span class="pill green">Inverse pair</span>{% endif %}</div>{% endfor %}
+</section><section class="panel"><h3>Data Properties</h3>{% for p,t in [('judul','xsd:string'),('isbn','xsd:string · Functional'),('tahunTerbit','xsd:integer · Functional'),('jumlahHalaman','xsd:integer'),('namaPengarang','xsd:string'),('namaAnggota','xsd:string'),('tanggalDaftar','xsd:date')] %}<div class="list-row"><strong>{{ p }}</strong><span class="small muted">{{ t }}</span></div>{% endfor %}</section></div>{% endblock %}

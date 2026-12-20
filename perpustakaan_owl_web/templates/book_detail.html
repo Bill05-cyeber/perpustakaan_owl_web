@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }} | PerpusOWL{% endblock %}
+{% block heading %}Detail Buku{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <div class="detail-head">
+        <div class="detail-cover">
+            {% if book.cover %}
+                <img
+                    src="{{ url_for('static', filename=book.cover) }}"
+                    alt="Sampul {{ book.title }}"
+                >
+            {% else %}
+                <div class="detail-cover-placeholder">
+                    <span>▤</span>
+                    <small>Sampul belum tersedia</small>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="detail-title">
+            <span class="pill">{{ book.subject }}</span>
+            <h2>{{ book.title }}</h2>
+            <div class="muted small">ID Individual: {{ book.id }}</div>
+            <p class="muted small">
+                Informasi diambil dari Data Property dan Object Property Assertions pada OWL.
+            </p>
+        </div>
+    </div>
+
+    <div class="detail-meta">
+        <div class="meta">
+            <small>Pengarang</small>
+            <strong>{{ book.author }}</strong>
+        </div>
+
+        <div class="meta">
+            <small>Penerbit</small>
+            <strong>{{ book.publisher }}</strong>
+        </div>
+
+        <div class="meta">
+            <small>ISBN</small>
+            <strong>{{ book.isbn }}</strong>
+        </div>
+
+        <div class="meta">
+            <small>Tahun Terbit</small>
+            <strong>{{ book.year }}</strong>
+        </div>
+
+        <div class="meta">
+            <small>Jumlah Halaman</small>
+            <strong>{{ book.pages }}</strong>
+        </div>
+
+        <div class="meta">
+            <small>Individual OWL</small>
+            <strong>{{ book.id }}</strong>
+        </div>
+    </div>
+</section>
+
+<a class="btn btn-light" href="{{ url_for('book_list') }}">
+    ← Kembali ke katalog
+</a>
+{% endblock %}

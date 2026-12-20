@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1c">
+  <meta name="description" content="Presentasi interaktif proyek PerpusOWL — Web Semantik dan Ontologi OWL.">
+  <title>PerpusOWL — Interactive Presentation</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="PerpusOWL beranda">
+      <span class="brand-mark">P<span>O</span></span>
+      <span class="brand-copy"><strong>PerpusOWL</strong><small>INTERACTIVE PRESENTATION</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a href="#home" class="nav-link active" data-section="home">Beranda</a>
+      <a href="#overview" class="nav-link" data-section="overview">Tentang</a>
+      <a href="#deck" class="nav-link" data-section="deck">Presentasi</a>
+      <a href="#team" class="nav-link" data-section="team">Tim</a>
+    </nav>
+    <button class="top-cta" id="startPresentation">Mulai presentasi <span>↗</span></button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi">☰</button>
+  </header>
+
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> WEB SEMANTIK · ONTOLOGI OWL</div>
+        <h1>Menghubungkan<br><span>pengetahuan</span><br>dengan makna.</h1>
+        <p class="hero-lead">PerpusOWL adalah proyek sistem perpustakaan berbasis ontologi yang mengorganisasi informasi, membangun relasi semantik, dan menampilkan hasil penalaran melalui website interaktif.</p>
+        <div class="hero-actions">
+          <button class="primary-btn" id="heroStart">Jelajahi presentasi <span>→</span></button>
+          <a class="secondary-btn" href="#overview">Kenali proyek <span>↓</span></a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>12</strong><span>Bagian materi</span></div>
+          <i></i>
+          <div><strong>OWL</strong><span>Representasi pengetahuan</span></div>
+          <i></i>
+          <div><strong>Flask</strong><span>Aplikasi web</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Ilustrasi jaringan pengetahuan">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="core-node"><span>OWL</span><small>KNOWLEDGE<br>GRAPH</small></div>
+        <div class="node node-a"><b>RDF</b><small>Data</small></div>
+        <div class="node node-b"><b>OWL</b><small>Ontology</small></div>
+        <div class="node node-c"><b>AI</b><small>Reasoning</small></div>
+        <div class="node node-d"><b>WEB</b><small>Interface</small></div>
+        <div class="connection connection-a"></div><div class="connection connection-b"></div>
+        <div class="connection connection-c"></div><div class="connection connection-d"></div>
+        <div class="visual-tag tag-top">SEMANTIC MODEL <span>● ACTIVE</span></div>
+        <div class="visual-tag tag-bottom">PERPUSOWL / 2026</div>
+      </div>
+      <div class="hero-scroll"><span></span> SCROLL UNTUK MENJELAJAH</div>
+    </section>
+
+    <section class="intro-section section-shell" id="overview">
+      <div class="section-heading">
+        <div class="eyebrow">01 / PROJECT OVERVIEW</div>
+        <h2>Lebih dari sekadar<br><span>katalog perpustakaan.</span></h2>
+      </div>
+      <div class="intro-grid">
+        <p class="section-description">PerpusOWL menggabungkan konsep Web Semantik dan ontologi untuk merepresentasikan entitas perpustakaan beserta hubungan antarentitas. Informasi tidak hanya disimpan sebagai daftar, tetapi juga diberi struktur dan makna agar dapat diproses oleh sistem penalaran.</p>
+        <div class="feature-stack">
+          <article class="feature-row"><span class="feature-number">01</span><div><h3>Representasi pengetahuan</h3><p>Kelas, properti, dan individu mendeskripsikan domain perpustakaan.</p></div><span class="feature-icon">◇</span></article>
+          <article class="feature-row"><span class="feature-number">02</span><div><h3>Relasi semantik</h3><p>Hubungan buku, pengarang, penerbit, subjek, dan anggota didefinisikan secara eksplisit.</p></div><span class="feature-icon">⌘</span></article>
+          <article class="feature-row"><span class="feature-number">03</span><div><h3>Penalaran ontologi</h3><p>Pellet digunakan untuk memeriksa konsistensi dan menghasilkan inferensi.</p></div><span class="feature-icon">✳</span></article>
+        </div>
+      </div>
+      <div class="stats-strip">
+        <div><strong>OWL</strong><span>Bahasa ontologi</span></div>
+        <div><strong>RDF</strong><span>Model data graf</span></div>
+        <div><strong>Pellet</strong><span>Reasoner</span></div>
+        <div><strong>Flask</strong><span>Web framework</span></div>
+      </div>
+    </section>
+
+    <section class="deck-section section-shell" id="deck">
+      <div class="deck-heading">
+        <div><div class="eyebrow">02 / PRESENTATION MODE</div><h2>Perjalanan membangun<br><span>PerpusOWL.</span></h2></div>
+        <p>Ikuti proses pengembangan dari fondasi Web Semantik, perancangan ontologi, pengujian, hingga implementasi website.</p>
+      </div>
+
+      <div class="presentation-frame" id="presentationFrame">
+        <div class="frame-top">
+          <div class="frame-brand"><span class="mini-mark">P</span> PERPUSOWL <span class="frame-divider">/</span> PROJECT PRESENTATION</div>
+          <div class="frame-status"><span class="status-dot"></span> INTERACTIVE DECK</div>
+          <button class="icon-btn" id="fullscreenBtn" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+        </div>
+        <div class="slide-stage">
+          <article class="slide active" data-title="PerpusOWL">
+            <div class="slide-kicker">WEB SEMANTIK & ONTOLOGI OWL <span>01 — 12</span></div>
+            <div class="cover-layout">
+              <div><div class="cover-symbol">P<span>O</span></div><h2>Perpus<span>OWL</span></h2><p class="slide-subtitle">Sistem perpustakaan berbasis ontologi untuk mengelola pengetahuan dan relasi semantik.</p><div class="cover-line"></div><p class="cover-caption">PROJECT PRESENTATION · 2026</p></div>
+              <div class="cover-graphic"><div class="cover-ring r1"></div><div class="cover-ring r2"></div><div class="cover-core">OWL</div><span class="cg cg1">RDF</span><span class="cg cg2">CLASS</span><span class="cg cg3">REASONER</span><span class="cg cg4">WEB</span></div>
+            </div>
+          </article>
+          <article class="slide" data-title="Pengenalan Proyek">
+            <div class="slide-kicker">PROJECT OVERVIEW <span>02 — 12</span></div><h2>Mengapa <span>PerpusOWL?</span></h2>
+            <p class="slide-intro">Katalog perpustakaan membutuhkan struktur data yang mampu menjelaskan bukan hanya informasi, tetapi juga hubungan dan makna antarentitas.</p>
+            <div class="three-cards"><div class="info-card"><b class="card-index">01</b><h3>Permasalahan</h3><p>Data perpustakaan perlu direpresentasikan secara terstruktur agar relasi antarobjek dapat dipahami sistem.</p></div><div class="info-card highlighted"><b class="card-index">02</b><h3>Pendekatan</h3><p>Membangun ontologi OWL dengan kelas, properti, individu, serta aturan semantik.</p></div><div class="info-card"><b class="card-index">03</b><h3>Hasil</h3><p>Website yang menampilkan data perpustakaan, informasi ontologi, inferensi, dan konsistensi.</p></div></div>
+            <div class="takeaway"><span>ALUR UTAMA</span> Model pengetahuan → Reasoning → Aplikasi web</div>
+          </article>
+          <article class="slide" data-title="Semantic Web, RDF, OWL">
+            <div class="slide-kicker">FOUNDATION <span>03 — 12</span></div><h2>Fondasi <span>Web Semantik.</span></h2>
+            <p class="slide-intro">Web Semantik menambahkan makna pada data sehingga informasi dapat dihubungkan dan diproses secara lebih terstruktur.</p>
+            <div class="semantic-flow"><div class="semantic-box"><span>01</span><b>RDF</b><small>Representasi dalam bentuk triple</small></div><div class="flow-arrow">→</div><div class="semantic-box"><span>02</span><b>OWL</b><small>Definisi kelas dan relasi kompleks</small></div><div class="flow-arrow">→</div><div class="semantic-box"><span>03</span><b>Reasoner</b><small>Inferensi dan validasi logis</small></div></div>
+            <div class="triple-panel"><span class="panel-label">CONTOH RDF TRIPLE</span><div class="triple"><b>Buku001</b><i>ditulisOleh</i><b>AndreaHirata</b></div><p>Subjek <strong>Buku001</strong> memiliki relasi <strong>ditulisOleh</strong> menuju objek <strong>AndreaHirata</strong>.</p></div>
+          </article>
+          <article class="slide" data-title="Instalasi dan Persiapan">
+            <div class="slide-kicker">ENVIRONMENT SETUP <span>04 — 12</span></div><h2>Menyiapkan <span>lingkungan kerja.</span></h2>
+            <p class="slide-intro">Perangkat dan pustaka disiapkan sebelum merancang ontologi serta membangun aplikasi.</p>
+            <div class="timeline"><div><span>01</span><section><b>Java JDK</b><p>Menyiapkan runtime Java untuk menjalankan tool berbasis Java.</p></section></div><div><span>02</span><section><b>Protégé 5.6.9</b><p>Editor visual untuk membuat dan memeriksa ontologi OWL.</p></section></div><div><span>03</span><section><b>Pellet</b><p>Reasoner untuk memeriksa konsistensi dan menghitung inferensi.</p></section></div><div><span>04</span><section><b>Python environment</b><p>Virtual environment dan pustaka Flask, RDFLib, serta Owlready2.</p></section></div></div>
+            <div class="note-box">Catatan: versi dan konfigurasi lingkungan mengikuti setup proyek yang digunakan saat pengembangan.</div>
+          </article>
+          <article class="slide" data-title="Kelas dan Subkelas">
+            <div class="slide-kicker">ONTOLOGY DESIGN <span>05 — 12</span></div><h2>Membangun <span>struktur kelas.</span></h2>
+            <p class="slide-intro">Kelas mendefinisikan kategori entitas dalam domain perpustakaan. Subkelas mengelompokkan kategori yang lebih spesifik.</p>
+            <div class="class-tree"><div class="tree-root">Thing</div><div class="tree-line"></div><div class="tree-branches"><div class="tree-card"><b>Buku</b><small>Domain koleksi</small><div class="subclass">BukuFiksi</div><div class="subclass">BukuReferensi</div></div><div class="tree-card"><b>Pengarang</b><small>Penulis buku</small></div><div class="tree-card"><b>Penerbit</b><small>Penerbit buku</small></div><div class="tree-card"><b>Subjek</b><small>Topik buku</small></div><div class="tree-card"><b>Anggota</b><small>Pengguna perpustakaan</small><div class="subclass">Mahasiswa</div><div class="subclass">Dosen</div></div></div></div>
+            <div class="note-box">Kelas utama Buku, Pengarang, Penerbit, Subjek, dan Anggota dibuat saling disjoint untuk menyatakan bahwa satu individu tidak boleh menjadi anggota dari dua kelas utama tersebut secara bersamaan.</div>
+          </article>
+          <article class="slide" data-title="Properti Ontologi">
+            <div class="slide-kicker">ONTOLOGY DESIGN <span>06 — 12</span></div><h2>Mendefinisikan <span>hubungan data.</span></h2>
+            <p class="slide-intro">Properti menjelaskan bagaimana individu saling terhubung dan atribut apa yang dimilikinya.</p>
+            <div class="property-grid"><div class="property-card"><span>OBJECT PROPERTY</span><b>ditulisOleh</b><p>Buku → Pengarang</p><small>Relasi antarindividu</small></div><div class="property-card"><span>OBJECT PROPERTY</span><b>diterbitkanOleh</b><p>Buku → Penerbit</p><small>Memiliki karakteristik functional</small></div><div class="property-card"><span>OBJECT PROPERTY</span><b>bersubjek</b><p>Buku → Subjek</p><small>Relasi topik buku</small></div><div class="property-card"><span>DATA PROPERTY</span><b>judul</b><p>xsd:string</p><small>Atribut literal buku</small></div><div class="property-card"><span>DATA PROPERTY</span><b>tahunTerbit</b><p>xsd:integer</p><small>Atribut tahun terbit</small></div><div class="property-card"><span>DATA PROPERTY</span><b>tanggalDaftar</b><p>xsd:date</p><small>Atribut tanggal anggota</small></div></div>
+            <div class="takeaway"><span>RELASI INVERSE</span> ditulisOleh ↔ menulis</div>
+          </article>
+          <article class="slide" data-title="Individuals dan Data">
+            <div class="slide-kicker">KNOWLEDGE POPULATION <span>07 — 12</span></div><h2>Mengisi ontologi dengan <span>individu.</span></h2>
+            <p class="slide-intro">Individu merupakan objek nyata atau contoh spesifik dari kelas yang telah didefinisikan.</p>
+            <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Individu</th><th>Kelas</th><th>Contoh informasi</th></tr></thead><tbody><tr><td>Buku001</td><td><span class="table-pill">Buku</span></td><td>Laskar Pelangi · 2005</td></tr><tr><td>AndreaHirata</td><td><span class="table-pill">Pengarang</span></td><td>Penulis Laskar Pelangi</td></tr><tr><td>BentangPustaka</td><td><span class="table-pill">Penerbit</span></td><td>Penerbit buku</td></tr><tr><td>Novel</td><td><span class="table-pill">Subjek</span></td><td>Kategori topik</td></tr><tr><td>Anggota001</td><td><span class="table-pill">Mahasiswa</span></td><td>Budi Santoso</td></tr></tbody></table></div>
+            <div class="note-box">Properti gambarSampul dan profil pengarang juga ditambahkan agar informasi visual dapat ditampilkan pada website.</div>
+          </article>
+          <article class="slide" data-title="Inference dengan Pellet">
+            <div class="slide-kicker">REASONING <span>08 — 12</span></div><h2>Menemukan pengetahuan <span>baru.</span></h2>
+            <p class="slide-intro">Reasoner memeriksa konsekuensi logis dari fakta dan aksioma yang didefinisikan pada ontologi.</p>
+            <div class="reasoning-layout"><div class="logic-card"><span>DEFINED CLASS</span><h3>PengarangProduktif</h3><p>Pengarang yang menulis minimal dua individu dari kelas Buku.</p><div class="logic-formula">Pengarang ∩ (menulis min 2 Buku)</div></div><div class="reasoning-arrow">→</div><div class="result-card"><span>HASIL INFERENSI</span><div class="result-person"><b>Andrea Hirata</b><em>PengarangProduktif</em></div><div class="result-person"><b>Ahmad Fuadi</b><em>PengarangProduktif</em></div><p class="result-foot">Hasil berdasarkan relasi buku pada ontologi proyek.</p></div></div>
+          </article>
+          <article class="slide" data-title="Pengujian Konsistensi">
+            <div class="slide-kicker">VALIDATION <span>09 — 12</span></div><h2>Memastikan ontologi <span>konsisten.</span></h2>
+            <p class="slide-intro">Konsistensi memastikan bahwa fakta dan aksioma dalam ontologi tidak menghasilkan kontradiksi logis.</p>
+            <div class="validation-cards"><div class="validation-card"><span class="validation-icon">✓</span><b>Ontologi asli</b><small>Pengujian awal</small><strong>Konsisten</strong></div><div class="validation-card"><span class="validation-icon warning">!</span><b>Simulasi konflik</b><small>Contoh data bertentangan</small><strong>Inkonsisten</strong></div><div class="validation-card"><span class="validation-icon">✓</span><b>Setelah diperbaiki</b><small>Validasi ulang</small><strong>Konsisten</strong></div></div>
+            <div class="note-box">Pengujian dilakukan melalui layanan Pellet yang diintegrasikan ke aplikasi, sehingga status dan hasil pemeriksaan dapat ditampilkan pada halaman konsistensi.</div>
+          </article>
+          <article class="slide" data-title="Implementasi Website">
+            <div class="slide-kicker">WEB IMPLEMENTATION <span>10 — 12</span></div><h2>Dari ontologi menjadi <span>website.</span></h2>
+            <p class="slide-intro">Aplikasi Flask membaca data ontologi dan menyajikan informasi perpustakaan melalui antarmuka web.</p>
+            <div class="website-modules"><div><span>01</span><b>Dashboard</b><small>Ringkasan data</small></div><div><span>02</span><b>Katalog buku</b><small>Daftar dan detail buku</small></div><div><span>03</span><b>Pengarang</b><small>Daftar dan profil pengarang</small></div><div><span>04</span><b>Anggota</b><small>Informasi anggota</small></div><div><span>05</span><b>Ontologi</b><small>Kelas dan properti</small></div><div><span>06</span><b>Inferensi</b><small>Hasil reasoning</small></div><div><span>07</span><b>Konsistensi</b><small>Pengujian ontologi</small></div></div>
+            <div class="takeaway"><span>STACK</span> OWL + Owlready2 / RDFLib + Flask + HTML / CSS</div>
+          </article>
+          <article class="slide" data-title="Arsitektur dan Cara Menjalankan">
+            <div class="slide-kicker">SYSTEM ARCHITECTURE <span>11 — 12</span></div><h2>Arsitektur <span>PerpusOWL.</span></h2>
+            <p class="slide-intro">Ontologi menjadi sumber model pengetahuan, Python menangani pembacaan dan reasoning, sedangkan Flask menyediakan antarmuka.</p>
+            <div class="architecture"><div class="arch-box"><span>KNOWLEDGE BASE</span><b>perpustakaan_lengkap.owl</b><small>Classes · Properties · Individuals</small></div><div class="arch-down">↓</div><div class="arch-box arch-python"><span>APPLICATION LOGIC</span><b>Python · Owlready2 · RDFLib</b><small>Load ontology · Build data · Pellet service</small></div><div class="arch-down">↓</div><div class="arch-box arch-web"><span>PRESENTATION LAYER</span><b>Flask · HTML · CSS</b><small>Dashboard · Catalog · Inference · Consistency</small></div></div>
+            <div class="note-box">Jalankan aplikasi utama dari lingkungan virtual proyek sesuai petunjuk README. Website presentasi ini sendiri cukup dibuka melalui index.html.</div>
+          </article>
+          <article class="slide" data-title="Kesimpulan dan Tim">
+            <div class="slide-kicker">CLOSING <span>12 — 12</span></div><div class="closing-layout"><div><div class="eyebrow">PROJECT COMPLETE</div><h2>Membangun sistem yang memahami <span>relasi.</span></h2><p class="slide-intro">PerpusOWL menunjukkan bagaimana ontologi OWL dapat digunakan untuk memodelkan domain perpustakaan, diuji dengan reasoner, dan diintegrasikan ke aplikasi web.</p><div class="closing-tags"><span>SEMANTIC WEB</span><span>ONTOLOGY</span><span>KNOWLEDGE REASONING</span></div></div><div class="team-panel"><span>PROJECT TEAM</span><h3>Tim PerpusOWL</h3><ul><li>Nabil Aqillah Hairi</li><li>Reksa Agio Pamungkas</li><li>Asral Hidayat</li><li>M. Faridz Maulana</li><li>Abdul Aziz</li><li>Muhammad Farrid</li></ul></div></div><div class="closing-footer">TERIMA KASIH <span>◆</span> QUESTIONS & DISCUSSION</div></article>
+        </div>
+        <div class="frame-bottom">
+          <button class="deck-control" id="prevSlide" aria-label="Slide sebelumnya">← <span>Sebelumnya</span></button>
+          <div class="deck-center"><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span id="slideCounter">01 / 12</span><button class="overview-btn" id="overviewBtn">Daftar slide <span>⌄</span></button></div>
+          <button class="deck-control next-control" id="nextSlide" aria-label="Slide berikutnya"><span>Selanjutnya</span> →</button>
+        </div>
+        <div class="slide-overview" id="slideOverview" hidden><div class="overview-head"><b>DAFTAR MATERI</b><button id="closeOverview" aria-label="Tutup daftar slide">✕</button></div><div class="overview-list" id="overviewList"></div></div>
+      </div>
+      <div class="deck-hint"><span>TIP</span> Gunakan tombol ← → pada keyboard untuk berpindah slide. Tekan F untuk fullscreen dan Esc untuk keluar.</div>
+    </section>
+
+    <section class="team-section section-shell" id="team">
+      <div class="team-heading"><div><div class="eyebrow">03 / PROJECT TEAM</div><h2>Dibangun bersama<br><span>oleh satu tim.</span></h2></div><p>Kolaborasi dalam perancangan ontologi, pengembangan aplikasi, dan penyusunan presentasi proyek.</p></div>
+      <div class="team-grid"><div class="team-member"><span>01</span><b>Nabil Aqillah Hairi</b><small>PROJECT TEAM</small></div><div class="team-member"><span>02</span><b>Reksa Agio Pamungkas</b><small>PROJECT TEAM</small></div><div class="team-member"><span>03</span><b>Asral Hidayat</b><small>PROJECT TEAM</small></div><div class="team-member"><span>04</span><b>M. Faridz Maulana</b><small>PROJECT TEAM</small></div><div class="team-member"><span>05</span><b>Abdul Aziz</b><small>PROJECT TEAM</small></div><div class="team-member"><span>06</span><b>Muhammad Farrid</b><small>PROJECT TEAM</small></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">P<span>O</span></span><span class="brand-copy"><strong>PerpusOWL</strong><small>SEMANTIC KNOWLEDGE PROJECT</small></span></a><span>WEB SEMANTIK & ONTOLOGI OWL · 2026</span><a href="#home">Kembali ke atas ↑</a></footer>
+  <script src="js/presentation.js"></script>
+</body>
+</html>

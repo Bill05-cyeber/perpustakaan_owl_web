@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Katalog Buku | PerpusOWL{% endblock %}
+{% block heading %}Katalog Buku{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-head">
+        <h3>Jelajahi koleksi perpustakaan</h3>
+        <span class="pill">{{ books|length }} buku ditemukan</span>
+    </div>
+
+    <form class="searchbar" method="get">
+        <input
+            name="q"
+            value="{{ q }}"
+            placeholder="Cari judul, pengarang, atau ISBN..."
+        >
+
+        <select name="subjek">
+            <option value="">Semua subjek</option>
+            {% for s in data.subjects %}
+                <option value="{{ s }}" {{ 'selected' if selected_subject == s else '' }}>
+                    {{ s }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button class="btn" type="submit">Cari</button>
+    </form>
+
+    <div class="book-grid">
+        {% for b in books %}
+            <a class="book-card" href="{{ url_for('book_detail', book_id=b.id) }}">
+                <div class="book-cover">
+                    {% if b.cover %}
+                        <img
+                            src="{{ url_for('static', filename=b.cover) }}"
+                            alt="Sampul {{ b.title }}"
+                            loading="lazy"
+                        >
+                    {% else %}
+                        <div class="cover-placeholder" aria-label="Sampul tidak tersedia">
+                            <span>▤</span>
+                            <small>Cover belum tersedia</small>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="book-info">
+                    <h4>{{ b.title }}</h4>
+                    <p>{{ b.author }}</p>
+                    <p>{{ b.publisher }}</p>
+                    <p>{{ b.year }} · {{ b.pages }} halaman</p>
+                    <span class="pill">{{ b.subject }}</span>
+                </div>
+            </a>
+        {% else %}
+            <div class="empty">
+                Tidak ada buku yang cocok dengan pencarian.
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
