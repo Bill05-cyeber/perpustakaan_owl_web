@@ -1,38 +1,38 @@
-# PerpusOWL Interactive Presentation
+# PerpusOWL — Interactive Presentation
 
-Website presentasi interaktif standalone untuk proyek PerpusOWL. Folder ini terpisah dari aplikasi Flask utama.
+Website presentasi interaktif untuk proyek Web Semantik dan perancangan ontologi OWL perpustakaan.
 
-## Menjalankan secara lokal
+## Isi presentasi
 
-1. Ekstrak folder `presentation` ke dalam root repository PerpusOWL.
-2. Buka `presentation/index.html` menggunakan browser.
-3. Tidak perlu menjalankan Flask, Python, database, atau memasang dependency.
+Presentasi terdiri dari 22 slide yang membahas: dasar Web Semantik, RDF dan OWL, persiapan Java/Protégé/Pellet/Python, class dan subclass, object property, domain/range/inverse, functional property, data property dan datatype XSD, individual, reasoning PengarangProduktif, pengujian konsistensi, integrasi RDFLib dan Flask, routing, pengujian akhir, serta kesimpulan proyek.
 
-Untuk pengalaman terbaik, gunakan browser desktop versi terbaru.
+## Struktur
 
-## Kontrol presentasi
+```text
+presentation/
+├── index.html
+├── README.md
+├── css/
+│   └── style.css
+└── js/
+    └── presentation.js
+```
 
-- `←` / `→`: slide sebelumnya / berikutnya
-- `PageUp` / `PageDown`: navigasi slide
-- `F`: masuk/keluar fullscreen
-- `Esc`: menutup panel daftar slide
-- Tombol **Daftar slide**: memilih slide secara langsung
+## Menjalankan lokal
+
+Buka `index.html` melalui browser. Tidak memerlukan backend, instalasi package, atau build step.
+
+## Navigasi
+
+- Tombol Sebelumnya/Selanjutnya atau tombol panah kiri/kanan untuk berpindah slide.
+- `PageUp` dan `PageDown` juga dapat digunakan.
+- Tekan `F` untuk fullscreen dan `Esc` untuk menutup daftar slide.
+- Tombol Daftar slide membuka navigasi langsung ke materi yang dipilih.
 
 ## Publikasi GitHub Pages
 
-1. Commit dan push folder `presentation/` ke repository.
-2. Buka **Settings → Pages** pada repository GitHub.
-3. Pilih **Deploy from a branch**.
-4. Pilih branch utama (misalnya `main`) dan folder `/ (root)`.
-5. Simpan pengaturan.
-6. Website presentasi dapat dibuka pada:
-   `https://USERNAME.github.io/NAMA-REPOSITORY/presentation/`
+Folder ini berada di root repository dan dapat diakses melalui `/presentation/` setelah perubahan di-commit dan di-push ke branch yang digunakan GitHub Pages.
 
-Jika Pages dikonfigurasi menggunakan folder `/docs`, pindahkan/copy folder `presentation` ke lokasi yang ikut dipublikasikan atau atur sumber Pages sesuai struktur repository.
+## Catatan akademik
 
-## Catatan pemeliharaan
-
-- Website ini tidak mengimpor `app.py` dan tidak mengubah aplikasi Flask.
-- Materi slide merupakan ringkasan presentasi proyek; sesuaikan bila data atau implementasi proyek berubah.
-- Font Google Fonts membutuhkan koneksi internet. Jika offline, browser memakai fallback Arial.
-- Folder `assets/images` dan `assets/diagrams` disiapkan untuk penambahan screenshot aplikasi, logo, atau diagram resmi proyek.
+Hasil inferensi formal dan pemeriksaan konsistensi ontologi dilakukan dengan Pellet pada file OWL proyek. Website presentasi berfungsi sebagai media penjelasan; ia bukan pengganti eksekusi reasoner.
